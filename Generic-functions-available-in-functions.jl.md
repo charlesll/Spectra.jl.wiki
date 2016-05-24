@@ -2,14 +2,14 @@
 
 The module functions.jl aims to contain several functions that are frequently used when dealing with spectra. For instance, it actually contains function for generating Gaussian peaks, polynomial curves, or lorentzian peaks.
 
-# function poly
+# Function poly
 
 This function just allows to build a polynomial curve as
 
 y = poly(p::Vector{Float64},x::Array{Float64})
 with p the polynomial parameters and x the x axis. For a linear curve, p = [1.0,1.0], for a second order polynomial, p = [1.0,1.0,1.0], etc.
 
-# function gaussiennes
+# Function gaussiennes
 
 gaussiennes, written in the plural french form there, is a function that allows to build gaussian peaks.
 
@@ -53,8 +53,15 @@ Ok, now lets build our y peaks:
 
 This should provide you how the shape of the peak is as a function of both the frequency and the chemical composition there. If you want to go further, you might just want to stick gaussiennes in a loop, and play with creating various peaks with changing the chemical parameter in the x[:,2] column!
 
-# functions lorentziennes, pseudovoigts, pearson7, normal_dist
+# Functions lorentziennes, pseudovoigts, pearson7, normal_dist
 
 Those functions return peaks that follow lorentzian, Pseudo-voigts, Pearson7 distributions. normal_dist return a peak following the normal distribution.
 
-They are implemented exactly the same way as gaussiennes, except that they return different peak shapes. We therefore refer the reader to the doc of the gaussiennes function for their uses.
+They are implemented exactly the same way as gaussiennes, except that they return different peak shapes. We therefore refer the reader to the doc of the gaussiennes function for their uses. Inputs for those functions are:
+
+    lorentziennes(amplitude::Array{Float64},centre::Array{Float64},hwhm::Array{Float64},x::Array{Float64};style::ASCIIString = "None")
+
+    pearson7(a1::Array{Float64},a2::Array{Float64},a3::Array{Float64},a4::Array{Float64},x::Array{Float64};style::ASCIIString = "None")
+
+    pseudovoigts(amplitude::Array{Float64},centre::Array{Float64},hwhm::Array{Float64},ps_fraction::Array{Float64},x::Array{Float64};style::ASCIIString = "None") 
+       normal_dist(nd_amplitudes::Array{Float64},nd_centres::Array{Float64},nd_sigmas::Array{Float64},x::Array{Float64})
